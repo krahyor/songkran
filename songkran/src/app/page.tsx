@@ -1,5 +1,5 @@
 import { Home } from '@/features/home';
-
-export default function Page() {
-  return <Home name="songkran" greeting="ยินดีต้อนรับ" />;
+import { readSearchQuery } from '@/lib/query/search';
+export default async function Page({ searchParams }: PageProps<'/'>) {
+  return <Home query={readSearchQuery(await searchParams)} />;
 }

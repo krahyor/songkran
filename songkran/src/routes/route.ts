@@ -1,4 +1,19 @@
-// Website paths stay independent of the active language and query string.
 export const ROUTE = {
   HOME: '/',
+  FOOD: '/food',
+  GOODS: '/goods',
+  SEARCH: '/search',
+  COUPONS: '/coupons',
+  SHOP: '/shop',
+  CHECKOUT: '/checkout',
+  TRACKING: '/tracking',
+  ORDERS: '/orders',
+  PROFILE: '/profile',
+  FRIENDS: '/friends',
+  INBOX: '/messages',
+  ALERTS: '/notifications',
+  OPERATIONS: '/operations',
+  PRODUCT: (id: string) => '/products/' + encodeURIComponent(id),
+  SHARED: (id: string) => '/shared/' + encodeURIComponent(id),
+  ORDER: (id: string) => '/tracking?id=' + encodeURIComponent(id),
 } as const;
