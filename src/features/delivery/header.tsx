@@ -2,17 +2,9 @@
 import Link from 'next/link';
 import { Suspense } from 'react';
 import { usePathname, useSearchParams } from 'next/navigation';
-import {
-  ShoppingBag,
-  MapPin,
-  ChevronDown,
-  Search,
-  MessageCircle,
-  Compass,
-  ReceiptText,
-  Store,
-} from 'lucide-react';
+import { ShoppingBag, Search, MessageCircle, Compass, ReceiptText, Store } from 'lucide-react';
 import { ROUTE } from '@/routes';
+import { LocationPicker } from './location-picker';
 import { AccountMenu } from './account-menu';
 import { locations } from './catalog';
 import { useDelivery } from './session';
@@ -70,15 +62,7 @@ export function Header() {
               <HeaderSearch />
             </Suspense>
             <div className="header-actions">
-              <label className="location">
-                <MapPin size={16} />
-                <select value={location} aria-label="พื้นที่จัดส่ง" onChange={(e) => setLocation(e.target.value)}>
-                  {locations.map((x) => (
-                    <option key={x}>{x}</option>
-                  ))}
-                </select>
-                <ChevronDown size={13} />
-              </label>
+              <LocationPicker value={location} options={locations} onSelect={setLocation} />
               <AccountMenu key={'alerts-' + path} kind="notifications" />
               <AccountMenu key={'profile-' + path} kind="profile" />
               <Link

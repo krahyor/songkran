@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import { ROUTE } from '@/routes';
 import { directory, shops, itemKey, vouchers } from './catalog';
+import { LocationPicker } from './location-picker';
 import { useDelivery } from './session';
 
 function Back({ href = ROUTE.HOME, label = 'สำรวจร้านค้า' }: { href?: string; label?: string }) {
@@ -234,18 +235,7 @@ export function CheckoutPage() {
                 </label>
               )}
               {!gift && addresses.length > 0 && (
-                <label className="field">
-                  ที่อยู่ที่บันทึกไว้
-                  <select
-                    value={addresses.includes(address) ? address : ''}
-                    onChange={(e) => setOwnAddress(e.target.value)}
-                  >
-                    <option value="">ระบุที่อยู่อื่น</option>
-                    {addresses.map((a, i) => (
-                      <option key={i}>{a}</option>
-                    ))}
-                  </select>
-                </label>
+                <LocationPicker saved value={address} options={addresses} onSelect={setOwnAddress} />
               )}
               <label className="field">
                 ที่อยู่จัดส่ง
