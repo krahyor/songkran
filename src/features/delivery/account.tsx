@@ -3,13 +3,9 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import {
-  Users,
-  TicketPercent,
-  ReceiptText,
   ChevronRight,
   MapPin,
   Heart,
-  Store,
   MessageCircle,
   Send,
   Bell,
@@ -20,6 +16,7 @@ import {
 } from 'lucide-react';
 import { ROUTE } from '@/routes';
 import { directory, shops, products } from './catalog';
+import { accountLinks } from './account-links';
 import { displayTime } from './mock-state';
 import { useDelivery } from './session';
 import { Blank, PageHeading } from './ui';
@@ -30,14 +27,6 @@ export function Profile() {
     [edit, setEdit] = useState<number | null>(null),
     [editingName, setEditingName] = useState(false),
     [draft, setDraft] = useState(name);
-  const links = [
-    [ROUTE.FRIENDS, 'เพื่อนของฉัน', Users],
-    [ROUTE.ORDERS, 'ประวัติออเดอร์', ReceiptText],
-    [ROUTE.COUPONS, 'กระเป๋าคูปอง', TicketPercent],
-    [ROUTE.INBOX, 'กล่องข้อความ', MessageCircle],
-    [ROUTE.ALERTS, 'การแจ้งเตือน', Bell],
-    [ROUTE.OPERATIONS, 'หลังบ้านจำลอง', Store],
-  ] as const;
   return (
     <main className="inner-page container">
       <PageHeading title="บัญชีของฉัน" />
@@ -78,7 +67,7 @@ export function Profile() {
         </form>
       )}
       <div className="account-links">
-        {links.map(([href, label, Icon]) => (
+        {accountLinks.map(([href, label, Icon]) => (
           <Link key={href} href={href}>
             <Icon size={21} />
             {label}
@@ -317,7 +306,7 @@ export function Inbox({ to }: { to?: string }) {
   );
 }
 export function Notifications() {
-  const { notices, update } = useDelivery();
+  const { notices, update, markNoticeRead } = useDelivery();
   const [audience, setAudience] = useState<'sender' | 'recipient'>('sender');
   const router = useRouter();
   const list = notices.filter((n) => n.audience === audience);
@@ -354,10 +343,7 @@ export function Notifications() {
             key={n.id}
             className={'notice-row ' + (!n.read ? 'unread' : '')}
             onClick={() => {
-              update((s) => ({
-                ...s,
-                notices: s.notices.map((x) => (x.id === n.id ? { ...x, read: true } : x)),
-              }));
+              markNoticeRead(n.id);
               router.push(ROUTE.ORDER(n.orderId) + (audience === 'recipient' ? '&view=recipient' : ''));
             }}
           >

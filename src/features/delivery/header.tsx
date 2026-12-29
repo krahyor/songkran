@@ -8,13 +8,12 @@ import {
   ChevronDown,
   Search,
   MessageCircle,
-  Bell,
-  UserRound,
   Compass,
   ReceiptText,
   Store,
 } from 'lucide-react';
 import { ROUTE } from '@/routes';
+import { AccountMenu } from './account-menu';
 import { locations } from './catalog';
 import { useDelivery } from './session';
 function HeaderSearch() {
@@ -38,14 +37,11 @@ function HeaderSearch() {
 const nav = [
   [ROUTE.HOME, 'สำรวจร้านค้า', Compass],
   [ROUTE.ORDERS, 'ออเดอร์', ReceiptText],
-  [ROUTE.ALERTS, 'แจ้งเตือน', Bell],
-  [ROUTE.PROFILE, 'บัญชี', UserRound],
 ] as const;
 export function Header() {
   const path = usePathname();
-  const { count, location, setLocation, notices } = useDelivery();
+  const { count, location, setLocation } = useDelivery();
   const shared = path.startsWith('/shared/');
-  const unread = notices.filter((n) => !n.read && n.audience === 'sender').length;
   const active = (href: string) =>
     href === path ||
     (href === ROUTE.HOME &&
@@ -64,7 +60,7 @@ export function Header() {
         {!shared && (
           <>
             <nav className="desk-nav" aria-label="เมนูหลัก">
-              {nav.slice(0, 2).map(([href, label]) => (
+              {nav.map(([href, label]) => (
                 <Link key={href} href={href} className={active(href) ? 'active' : ''}>
                   {label}
                 </Link>
@@ -83,13 +79,8 @@ export function Header() {
                 </select>
                 <ChevronDown size={13} />
               </label>
-              <Link className="icon-btn bell" href={ROUTE.ALERTS} aria-label={'แจ้งเตือน ' + unread + ' ใหม่'}>
-                <Bell size={19} />
-                {unread > 0 && <i />}
-              </Link>
-              <Link className="icon-btn account-icon" aria-label="บัญชีของฉัน" href={ROUTE.PROFILE}>
-                <UserRound size={19} />
-              </Link>
+              <AccountMenu key={'alerts-' + path} kind="notifications" />
+              <AccountMenu key={'profile-' + path} kind="profile" />
               <Link
                 aria-label={'ตะกร้า ' + count + ' รายการ'}
                 aria-current={path === ROUTE.CHECKOUT ? 'page' : undefined}
@@ -113,6 +104,8 @@ export function Header() {
                 {label}
               </Link>
             ))}
+            <AccountMenu key={'alerts-' + path} kind="notifications" mobile current={path === ROUTE.ALERTS} />
+            <AccountMenu key={'profile-' + path} kind="profile" mobile current={path === ROUTE.PROFILE} />
           </nav>
           {path !== ROUTE.INBOX && path !== ROUTE.CHECKOUT && (
             <Link className="chat-action" aria-label="ข้อความ" href={ROUTE.INBOX}>

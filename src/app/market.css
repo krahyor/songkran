@@ -60,10 +60,14 @@
   color: var(--green);
   flex-shrink: 0;
 }
-.bell i {
+.trigger-glyph {
+  position: relative;
+  display: inline-flex;
+}
+.trigger-glyph i {
   position: absolute;
-  right: 7px;
-  top: 4px;
+  right: -3px;
+  top: -3px;
   background: #bd7136;
   border: 2px solid white;
   width: 10px;
@@ -677,7 +681,8 @@
     padding: 7px 4px max(7px, env(safe-area-inset-bottom));
     z-index: 8;
   }
-  .mobile-nav a {
+  .mobile-nav a,
+  .mobile-menu-trigger {
     display: grid;
     justify-items: center;
     font-size: 11px;
@@ -829,4 +834,91 @@
   .site-header:has(.cart-link[aria-current='page']) .cart-link {
     display: none;
   }
+}
+
+.site-header button[data-state='open'] {
+  color: var(--green);
+  background: #edf4e9;
+}
+.mobile-nav .mobile-menu-trigger[data-state='open'] {
+  background: transparent;
+  font-weight: 700;
+}
+.account-menu {
+  z-index: 30;
+  width: min(326px, calc(100vw - 24px));
+  max-height: var(--radix-dropdown-menu-content-available-height);
+  overflow-y: auto;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 6px;
+  box-shadow: 0 12px 38px #20352826;
+  font-size: 14px;
+}
+.menu-heading,
+.menu-entry {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+}
+.menu-heading strong {
+  font-size: 16px;
+}
+.menu-heading small,
+.menu-next,
+.menu-all svg,
+.unread-dot {
+  margin-inline-start: auto;
+}
+.menu-heading small {
+  color: var(--green);
+  background: #eef3e7;
+  border-radius: 12px;
+  padding: 2px 8px;
+  font-size: 11px;
+}
+.menu-entry {
+  border-radius: 10px;
+  cursor: pointer;
+  outline: none;
+}
+.menu-entry[data-highlighted] {
+  background: #edf3e7;
+  color: var(--green);
+}
+.menu-entry svg {
+  flex: none;
+  color: var(--green);
+}
+.menu-rule {
+  height: 1px;
+  background: var(--line);
+  margin: 4px 6px;
+}
+.menu-notice span {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.menu-notice small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+}
+.unread-dot {
+  background: #bb7735;
+  border-radius: 50%;
+  width: 7px;
+  height: 7px;
+  flex: none;
+}
+.menu-all {
+  font-weight: 650;
+  color: var(--green);
+}
+.menu-empty {
+  padding: 12px;
+  color: var(--muted);
 }

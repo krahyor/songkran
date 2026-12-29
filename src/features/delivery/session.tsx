@@ -72,6 +72,9 @@ function useStateModel() {
       notes: note === undefined ? v.notes : { ...v.notes, [key]: note },
     }));
   }
+  function markNoticeRead(id: string) {
+    update((s) => ({ ...s, notices: s.notices.map((n) => (n.id === id ? { ...n, read: true } : n)) }));
+  }
   function favorite(id: string) {
     update((v) => ({
       ...v,
@@ -161,6 +164,7 @@ function useStateModel() {
     voucher,
     change,
     favorite,
+    markNoticeRead,
     collectCoupon,
     placeOrder,
     setOrder,
